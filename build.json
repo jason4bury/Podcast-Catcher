@@ -1,0 +1,21 @@
+{
+  "AppName": "Podcast Catcher",
+  "EntryScript": "src\\Podcast-Catcher.ps1",
+  "Icon": "assets\\Podcast-Catcher.ico",
+  "Side": "Home",
+  "Description": "PowerShell/WPF tool for subscribing to podcasts, downloading new episodes and playing them with resume",
+  "RequireAdmin": false,
+  "Release": {
+    "Files": {
+      "Podcast-Catcher.ps1": "src\\Podcast-Catcher.ps1",
+      "New-PodcastCatcherShortcut.ps1": "src\\New-PodcastCatcherShortcut.ps1",
+      "Podcast Catcher.cmd": "release\\Podcast Catcher.cmd",
+      "assets\\Podcast-Catcher.ico": "assets\\Podcast-Catcher.ico",
+      "assets\\Podcast-Catcher.png": "assets\\Podcast-Catcher.png",
+      "README.md": "README.md",
+      "CHANGELOG.md": "CHANGELOG.md",
+      "LICENSE": "LICENSE"
+    },
+    "Shortcut": "New-PodcastCatcherShortcut.ps1"
+  }
+}
