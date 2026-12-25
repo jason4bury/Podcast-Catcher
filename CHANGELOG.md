@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.01] - 2026-12-25
+
+### Changed
+- **Help** now names every button: the -15s and +30s skip buttons, Check this show for new episodes, Copy its feed link, Cancel the download and Copy the episode's link.
+
 ## [1.00] - 2026-12-16
 First release.
 

@@ -29,13 +29,13 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Podcast Catcher v<version>".
 $script:AppName     = 'Podcast Catcher'
-$script:AppVersion  = '1.00'
+$script:AppVersion  = '1.01'
 $script:Description = 'PowerShell/WPF tool for subscribing to podcasts, downloading new episodes and playing them with resume'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Podcast-Catcher'
 $script:IsPrivate   = $false   # private tools keep their data in <project>\Data, inside the vault
 $script:AppId       = 'jason4bury.Podcast-Catcher'   # taskbar ID; the shortcut made by New-PodcastCatcherShortcut.ps1 uses the same one
-$script:UserAgent   = 'PodcastCatcher/1.00 (Windows)'   # how it names itself to podcast servers
+$script:UserAgent   = 'PodcastCatcher/1.01 (Windows)'   # how it names itself to podcast servers
 
 # The app's one colour, fixed at build time (no colour setting in the app). Change it here only;
 # the light and dark shades are worked out from it. tools\Make-Icon.ps1 -Colour draws the icon to match.
@@ -905,11 +905,11 @@ Type in the box above the list to find a show or an episode by its name; Clear e
 EPISODES
 Each episode shows its date and length, a New badge until you play it, and whether it's downloaded. Click Download to fetch it; while it downloads you see a progress bar, and the button becomes Pause (then Resume). Click the play button to play it: a downloaded episode plays from your PC, and one that isn't downloaded yet plays straight from the internet (streaming) without saving anything.
 The Show box picks All episodes, just New ones, Downloaded ones, ones Not played yet or ones you've Started. Big shows list 200 episodes at a time: click Show more at the bottom for the rest.
-Right-click an episode for more: play, download, pause or cancel its download, mark it played or not played, mark it as not new, open its folder, move its file to the Recycle Bin or copy its link.
+Right-click an episode for more: play, download, pause or cancel its download, mark it played or not played, mark it as not new, open its folder, move its file to the Recycle Bin or copy its link. Cancel the download stops it and throws away the part fetched so far. Copy the episode's link puts the episode's web address on the clipboard, ready to paste.
 Double-click an episode to play it. Hover over an episode to read what it's about.
 
 CHECKING FOR NEW EPISODES
-Check now looks at all your shows for new episodes. "Check this show" does just the one you're looking at. It also checks when the app starts, unless you turn that off in Settings. New episodes are marked New and counted beside each show.
+Check now looks at all your shows for new episodes. "Check this show" does just the one you're looking at. You can also right-click a show in the list: Check this show for new episodes does the same for that show, and Copy its feed link puts the show's RSS feed link on the clipboard. It also checks when the app starts, unless you turn that off in Settings. New episodes are marked New and counted beside each show.
 
 DOWNLOADS
 Downloads run in the background, two at a time, so you can keep using the app. The bar above the player shows what's downloading and how many are waiting, with Pause all (then Resume all) and Cancel all. A paused download carries on from where it stopped, and downloads that hadn't finished when you closed the app carry on the next time it starts.
@@ -922,7 +922,7 @@ Keep: All downloads, or only the newest 1, 3, 5, 10, 20 or 50. When a show has m
 Mark all as seen takes the New badge off all of a show's episodes. Unsubscribe stops following a show; its downloaded episodes stay in your folder unless you tick the box to move them to the Recycle Bin.
 
 PLAYING
-The player at the bottom has back 15 seconds, play/pause and forward 30 seconds, a slider to move through the episode (drag it, or click where you want to go), the time played and the time left, the speed (0.75x to 2x, keeping the normal pitch) and the volume.
+The player at the bottom has -15s (back 15 seconds), play/pause and +30s (forward 30 seconds), a slider to move through the episode (drag it, or click where you want to go), the time played and the time left, the speed (0.75x to 2x, keeping the normal pitch) and the volume.
 Where you stopped is saved as you listen, when you pause and when you close the app. When you play an episode again, it carries on from there (going back a few seconds, so you don't miss a word). An episode you play to the end is marked Played.
 
 KEYBOARD
