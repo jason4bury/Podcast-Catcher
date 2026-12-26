@@ -29,7 +29,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Podcast Catcher v<version>".
 $script:AppName     = 'Podcast Catcher'
-$script:AppVersion  = '1.01'
+$script:AppVersion  = '1.02'
 $script:Description = 'PowerShell/WPF tool for subscribing to podcasts, downloading new episodes and playing them with resume'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Podcast-Catcher'
@@ -426,7 +426,7 @@ function Get-EpisodeDate($Ep) {
     <# The episode's date in local time, or $null. #>
     $t = [string]$Ep.Date
     if (-not $t) { return $null }
-    try { return ([datetime]::Parse($t, $script:Inv, [Globalization.DateTimeStyles]::RoundtripKind)).ToLocalTime() } catch { return $null }
+    try { return ([datetime]::Parse($t, $script:Inv, [Globalization.DateTimeStyles]::RoundtripKind)).ToLocalTime() } catch { return $null }  # deliberate: an episode with no readable date just shows none
 }
 
 function Get-SafeName([string]$Name, [int]$MaxLength = 120) {
@@ -474,7 +474,7 @@ function Test-DarkLook {
         'Light' { return $false }
         default {
             try { return ([int](Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' -Name AppsUseLightTheme -ErrorAction Stop).AppsUseLightTheme -eq 0) }
-            catch { return $false }
+            catch { return $false }  # deliberate: the Windows light/dark setting cannot be read, so the light look
         }
     }
 }
