@@ -29,7 +29,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Podcast Catcher v<version>".
 $script:AppName     = 'Podcast Catcher'
-$script:AppVersion  = '1.02'
+$script:AppVersion  = '1.03'
 $script:Description = 'PowerShell/WPF tool for subscribing to podcasts, downloading new episodes and playing them with resume'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Podcast-Catcher'
@@ -890,84 +890,153 @@ function Show-About {
 #  Help
 # ---------------------------------------------------------------------------
 $script:HelpText = @'
-WHAT IT DOES
-Podcast Catcher follows the podcasts you like, finds their new episodes, downloads them into a folder for each show and plays them. It remembers where you stopped in every episode, so you can carry on later. Everything it uses is free: no account, no sign-in and no paid services.
-
-ADDING A PODCAST
-Click Add a podcast. Type a name (such as a show, a presenter or a subject) and press Enter or Search: it looks it up with Apple's free podcast search and shows what it finds, with pictures. Click Subscribe beside the one you want. You can add several before you click Close.
+=== Getting started
+## What it does
+Podcast Catcher follows the podcasts you like, finds their new episodes, downloads them into a folder for each show and plays them. It remembers where you stopped in every episode, so you can carry on later.
+Everything it uses is free: no account, no sign-in and no paid services.
+## Adding a podcast
+1. Click Add a podcast.
+2. Type a name (such as a show, a presenter or a subject) and press Enter or Search: it looks it up with Apple's free podcast search and shows what it finds, with pictures.
+3. Click Subscribe beside the one you want. You can add several before you click Close.
 If you already have a podcast's RSS feed link (most podcast websites show one, often as "RSS"), paste it into the box under the search and click Add.
 When you subscribe, the newest episode is marked New, so the list isn't swamped with the show's whole back catalogue. Nothing is downloaded until you ask, unless you turn on "Download new episodes by itself" for that show.
 
-YOUR SHOWS
-The list on the left shows every podcast you follow, with its picture and how many new episodes it has (or Up to date). New episodes at the top gathers the new episodes from all your shows in one list. Click a show to see its episodes on the right.
-Type in the box above the list to find a show or an episode by its name; Clear empties the box.
+=== Shows and episodes
+## Your shows
+- The list on the left shows every podcast you follow, with its picture and how many new episodes it has (or Up to date).
+- New episodes at the top gathers the new episodes from all your shows in one list.
+- Click a show to see its episodes on the right.
+- Type in the box above the list to find a show or an episode by its name; Clear empties the box.
+## Episodes
+- Each episode shows its date and length, a New badge until you play it, and whether it's downloaded.
+- Click Download to fetch it; while it downloads you see a progress bar, and the button becomes Pause (then Resume).
+- Click the play button to play it: a downloaded episode plays from your PC, and one that isn't downloaded yet plays straight from the internet (streaming) without saving anything.
+- The Show box picks All episodes, just New ones, Downloaded ones, ones Not played yet or ones you've Started. Big shows list 200 episodes at a time: click Show more at the bottom for the rest.
+- Double-click an episode to play it. Hover over an episode to read what it's about.
+## Right-click an episode
+Right-click an episode for more: play, download, pause or cancel its download, mark it played or not played, mark it as not new, open its folder, move its file to the Recycle Bin or copy its link.
+- Cancel the download stops it and throws away the part fetched so far.
+- Copy the episode's link puts the episode's web address on the clipboard, ready to paste.
 
-EPISODES
-Each episode shows its date and length, a New badge until you play it, and whether it's downloaded. Click Download to fetch it; while it downloads you see a progress bar, and the button becomes Pause (then Resume). Click the play button to play it: a downloaded episode plays from your PC, and one that isn't downloaded yet plays straight from the internet (streaming) without saving anything.
-The Show box picks All episodes, just New ones, Downloaded ones, ones Not played yet or ones you've Started. Big shows list 200 episodes at a time: click Show more at the bottom for the rest.
-Right-click an episode for more: play, download, pause or cancel its download, mark it played or not played, mark it as not new, open its folder, move its file to the Recycle Bin or copy its link. Cancel the download stops it and throws away the part fetched so far. Copy the episode's link puts the episode's web address on the clipboard, ready to paste.
-Double-click an episode to play it. Hover over an episode to read what it's about.
-
-CHECKING FOR NEW EPISODES
-Check now looks at all your shows for new episodes. "Check this show" does just the one you're looking at. You can also right-click a show in the list: Check this show for new episodes does the same for that show, and Copy its feed link puts the show's RSS feed link on the clipboard. It also checks when the app starts, unless you turn that off in Settings. New episodes are marked New and counted beside each show.
-
-DOWNLOADS
-Downloads run in the background, two at a time, so you can keep using the app. The bar above the player shows what's downloading and how many are waiting, with Pause all (then Resume all) and Cancel all. A paused download carries on from where it stopped, and downloads that hadn't finished when you closed the app carry on the next time it starts.
-Each episode is saved as <your folder>\<Show>\<date> <Episode title>, such as Podcasts\My Show\2026-12-15 Episode 12.mp3. Characters Windows doesn't allow in file names are left out.
-
-KEEPING AND TIDYING UP
+=== Downloads
+## Checking for new episodes
+- Check now looks at all your shows for new episodes. "Check this show" does just the one you're looking at.
+- You can also right-click a show in the list: Check this show for new episodes does the same for that show, and Copy its feed link puts the show's RSS feed link on the clipboard.
+- It also checks when the app starts, unless you turn that off in Settings. New episodes are marked New and counted beside each show.
+## Downloads
+- Downloads run in the background, two at a time, so you can keep using the app.
+- The bar above the player shows what's downloading and how many are waiting, with Pause all (then Resume all) and Cancel all.
+- A paused download carries on from where it stopped, and downloads that hadn't finished when you closed the app carry on the next time it starts.
+- Each episode is saved as <your folder>\<Show>\<date> <Episode title>, such as Podcasts\My Show\2026-12-15 Episode 12.mp3. Characters Windows doesn't allow in file names are left out.
+## Keeping and tidying up
 For each show you can choose:
-Download new episodes by itself: when a check finds a new episode of this show, it's downloaded for you.
-Keep: All downloads, or only the newest 1, 3, 5, 10, 20 or 50. When a show has more downloaded episodes than that, the oldest ones are moved to the Recycle Bin (never deleted outright), so you can still Restore them from there. The episode playing now is never moved.
-Mark all as seen takes the New badge off all of a show's episodes. Unsubscribe stops following a show; its downloaded episodes stay in your folder unless you tick the box to move them to the Recycle Bin.
+- Download new episodes by itself: when a check finds a new episode of this show, it's downloaded for you.
+- Keep: All downloads, or only the newest 1, 3, 5, 10, 20 or 50. When a show has more downloaded episodes than that, the oldest ones are moved to the Recycle Bin (never deleted outright), so you can still Restore them from there. The episode playing now is never moved.
+- Mark all as seen takes the New badge off all of a show's episodes.
+- Unsubscribe stops following a show; its downloaded episodes stay in your folder unless you tick the box to move them to the Recycle Bin.
 
-PLAYING
-The player at the bottom has -15s (back 15 seconds), play/pause and +30s (forward 30 seconds), a slider to move through the episode (drag it, or click where you want to go), the time played and the time left, the speed (0.75x to 2x, keeping the normal pitch) and the volume.
+=== Playing
+## The player
+- The player at the bottom has -15s (back 15 seconds), play/pause and +30s (forward 30 seconds).
+- A slider moves through the episode (drag it, or click where you want to go), with the time played and the time left.
+- The speed (0.75x to 2x, keeping the normal pitch) and the volume.
+## Carrying on where you stopped
 Where you stopped is saved as you listen, when you pause and when you close the app. When you play an episode again, it carries on from there (going back a few seconds, so you don't miss a word). An episode you play to the end is marked Played.
+## Keyboard
+- Space: play or pause.
+- Left arrow: back 15 seconds. Right arrow: forward 30 seconds.
+- F1: this Help.
+- The play/pause and next/previous keys on your keyboard work too while the window is in front. (Keys don't play or pause while you're typing in a box.)
 
-KEYBOARD
-Space: play or pause. Left arrow: back 15 seconds. Right arrow: forward 30 seconds. F1: this Help. The play/pause and next/previous keys on your keyboard work too while the window is in front. (Keys don't play or pause while you're typing in a box.)
-
-OPML
-Import OPML adds every podcast in an OPML file, the usual way podcast apps share a list of subscriptions; ones you already follow are skipped. Export OPML saves the podcasts you follow to an OPML file, to keep as a backup or to load into another podcast app.
-
-SETTINGS
-Settings has the folder episodes are saved in (Browse picks it; Open shows it), whether to check for new episodes when the app starts, whether new subscriptions download new episodes by themselves, and the look: Light, Dark or the same as Windows (the start setting), used from the next start. Settings stays open after Save; Close shuts it.
+=== More
+## OPML
+- Import OPML adds every podcast in an OPML file, the usual way podcast apps share a list of subscriptions; ones you already follow are skipped.
+- Export OPML saves the podcasts you follow to an OPML file, to keep as a backup or to load into another podcast app.
+## Settings
+- The folder episodes are saved in (Browse picks it; Open shows it).
+- Whether to check for new episodes when the app starts, and whether new subscriptions download new episodes by themselves.
+- The look: Light, Dark or the same as Windows (the start setting), used from the next start.
+- Settings stays open after Save; Close shuts it.
 The folder starts as the Podcasts folder in your Music folder. If you change it, episodes you've already downloaded stay where they are and still play.
-
-WHERE YOUR SETTINGS ARE KEPT
-Your settings, the podcasts you follow, and where you stopped in each episode are kept on this PC in %APPDATA%\Podcast Catcher (settings.json, podcasts.json and downloads.json). The show pictures it keeps are in %LOCALAPPDATA%\Podcast Catcher. About shows the full paths. The app only talks to Apple's podcast search (when you search) and to the podcasts' own servers.
+## Where your settings are kept
+Your settings, the podcasts you follow, and where you stopped in each episode are kept on this PC in %APPDATA%\Podcast Catcher (settings.json, podcasts.json and downloads.json). The show pictures it keeps are in %LOCALAPPDATA%\Podcast Catcher. About shows the full paths.
+The app only talks to Apple's podcast search (when you search) and to the podcasts' own servers.
 '@
 
 function Show-Help {
+    <# Help, one page per topic (buttons along the top). -Topic opens a page, such as Playing. #>
+    param([string]$Topic = 'Getting started', $Owner = $script:Window)
     $x = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Width="760" Height="700" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
-        FontFamily="Segoe UI" FontSize="13.5" Background="{Card}" Foreground="{Ink}">
+        Width="1100" Height="880" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
+        FontFamily="Segoe UI" FontSize="14.5" Background="{Card}" Foreground="{Ink}">
   <Window.Resources>
 STYLES
   </Window.Resources>
-  <DockPanel Margin="22,18,22,16">
+  <DockPanel Margin="24,18,24,16">
+    <WrapPanel x:Name="HelpTabs" DockPanel.Dock="Top" Margin="0,0,0,14"/>
     <Button x:Name="HelpClose" DockPanel.Dock="Bottom" Content="Close" HorizontalAlignment="Right" MinWidth="80" Margin="0,14,0,0" IsCancel="True" IsDefault="True"/>
-    <ScrollViewer x:Name="HelpScroll" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="HelpHost" Margin="0,0,10,0"/></ScrollViewer>
+    <Border BorderBrush="{Line}" BorderThickness="0,1,0,0" Padding="0,10,0,0">
+      <ScrollViewer x:Name="HelpScroll" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="HelpHost" Margin="0,0,14,0" MaxWidth="880" HorizontalAlignment="Left"/></ScrollViewer>
+    </Border>
   </DockPanel>
 </Window>
 '@
-    $w = New-XamlWindow $x $script:Window
+    $w = New-XamlWindow $x $Owner
     $w.Title = "$script:AppName Help"
-    $hostPanel = $w.FindName('HelpHost')
-    $tb = $null
+    $pages = [ordered]@{}
+    $name = ''
     foreach ($line in ($script:HelpText -split "`r?`n")) {
-        $isHead = $line -cmatch '^[A-Z][A-Z0-9 ,:?'']+$'
-        if ($isHead -or -not $tb) {
-            $tb = New-Object Windows.Controls.TextBlock
-            $tb.TextWrapping = 'Wrap'; $tb.LineHeight = 21; $tb.Margin = '0,0,0,6'
-            [void]$hostPanel.Children.Add($tb)
-        } elseif ($tb.Inlines.Count) { $tb.Inlines.Add((New-Object Windows.Documents.LineBreak)) }
-        $run = New-Object Windows.Documents.Run $line
-        if ($isHead) { $run.FontWeight = 'SemiBold'; $run.Foreground = Get-Brush 'Accent' }
-        $tb.Inlines.Add($run)
+        if ($line -match '^=== (.+)$') { $name = $Matches[1]; $pages[$name] = New-Object System.Collections.Generic.List[string]; continue }
+        if ($name) { $pages[$name].Add($line) }
     }
+    $state = @{ Window = $w; Pages = $pages; Host = $w.FindName('HelpHost'); Scroll = $w.FindName('HelpScroll'); Tabs = $w.FindName('HelpTabs'); Buttons = @{} }
+    $state.Show = {
+        param($st, [string]$Page)
+        $hostPanel = $st.Host
+        $hostPanel.Children.Clear()
+        foreach ($k in $st.Buttons.Keys) {
+            $b = $st.Buttons[$k]
+            if ($k -eq $Page) { $b.Style = $st.Window.FindResource('Accent') } else { $b.ClearValue([Windows.FrameworkElement]::StyleProperty) }
+        }
+        $title = New-Object Windows.Controls.TextBlock
+        $title.Text = $Page; $title.FontSize = 22; $title.FontWeight = 'SemiBold'; $title.Margin = '0,0,0,4'
+        [void]$hostPanel.Children.Add($title)
+        foreach ($line in $st.Pages[$Page]) {
+            if (-not $line.Trim()) { continue }
+            $tb = New-Object Windows.Controls.TextBlock
+            $tb.TextWrapping = 'Wrap'; $tb.LineHeight = 22
+            if ($line -match '^## (.+)$') {
+                $tb.Text = $Matches[1]; $tb.FontWeight = 'SemiBold'; $tb.FontSize = 16; $tb.Foreground = Get-Brush 'Accent'; $tb.Margin = '0,16,0,6'
+                [void]$hostPanel.Children.Add($tb); continue
+            }
+            $mark = ''
+            if ($line -match '^(\d+)\. (.+)$') { $mark = "$($Matches[1])."; $line = $Matches[2] }
+            elseif ($line -match '^- (.+)$') { $mark = [string][char]0x2022; $line = $Matches[1] }
+            if ($mark) {
+                $row = New-Object Windows.Controls.DockPanel
+                $row.Margin = '6,2,0,4'
+                $m = New-Object Windows.Controls.TextBlock
+                $m.Text = $mark; $m.Width = 26; $m.Foreground = Get-Brush 'Accent'; $m.FontWeight = 'SemiBold'; $m.LineHeight = 22
+                [Windows.Controls.DockPanel]::SetDock($m, 'Left')
+                $tb.Text = $line
+                [void]$row.Children.Add($m); [void]$row.Children.Add($tb)
+                [void]$hostPanel.Children.Add($row); continue
+            }
+            $tb.Text = $line; $tb.Margin = '0,0,0,6'
+            [void]$hostPanel.Children.Add($tb)
+        }
+        $st.Scroll.ScrollToTop()
+    }
+    foreach ($p in $pages.Keys) {
+        $b = New-Object Windows.Controls.Button
+        $b.Content = $p; $b.Margin = '0,0,8,8'; $b.MinWidth = 90; $b.Tag = @{ St = $state; Page = $p }
+        $b.Add_Click({ & $this.Tag.St.Show $this.Tag.St $this.Tag.Page })
+        $state.Buttons[$p] = $b
+        [void]$state.Tabs.Children.Add($b)
+    }
+    if (-not $pages.Contains($Topic)) { $Topic = @($pages.Keys)[0] }
+    & $state.Show $state $Topic
     $w.FindName('HelpClose').Add_Click({ [Windows.Window]::GetWindow($this).Close() })
     [void]$w.ShowDialog()
 }
